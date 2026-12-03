@@ -477,6 +477,16 @@ _NAFLEXCLAP_LARGE = dict(
 )
 
 
+_SIGLIP_HD_SO400M_512 = {
+    "ViT-SO400M-16-SigLIP2-512-HD": _slpcfg(
+        hf_hub="timm/ViT-SO400M-16-SigLIP2-512-HD",
+        # SigLIP-HD (arXiv:2607.09488) fine-to-coarse self-distilled vision tower
+        # on SigLIP2-so400m/16-512; text tower inherited from the base model.
+        # Convert locally with tools/convert_siglip_hd.py before hub upload.
+    ),
+}
+
+
 _PRETRAINED = {
     "RN50": _RN50,
     "RN101": _RN101,
@@ -623,6 +633,7 @@ _PRETRAINED = {
         webli=_slpcfg(hf_hub='timm/ViT-SO400M-16-SigLIP2-384/'),
     ),
     "ViT-SO400M-16-SigLIP2-512": dict(
+    **_SIGLIP_HD_SO400M_512,
         webli=_slpcfg(hf_hub='timm/ViT-SO400M-16-SigLIP2-512/'),
     ),
     "ViT-SO400M-16-SigLIP2-naflex": dict(
